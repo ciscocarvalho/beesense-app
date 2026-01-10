@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/constants/app_constants.dart';
 import '../../../auth/presentation/viewmodels/auth_viewmodel.dart';
+import '../widgets/app_drawer.dart';
+import '../providers/drawer_providers.dart';
 
 /// View de Home seguindo MVVM
 class HomeView extends ConsumerWidget {
@@ -11,11 +13,34 @@ class HomeView extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final authState = ref.watch(authViewModelProvider);
+    final selectedDrawerItem = ref.watch(selectedDrawerItemProvider);
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('BeeSense'),
+        title: Text(_getTitleForDrawerItem(selectedDrawerItem)),
+        leading: Builder(
+          builder: (context) => IconButton(
+            icon: const Icon(Icons.menu),
+            onPressed: () => Scaffold.of(context).openDrawer(),
+          ),
+        ),
         actions: [
+          // Avatar do usuário
+          if (authState.user != null)
+            Padding(
+              padding: const EdgeInsets.only(right: 8.0),
+              child: CircleAvatar(
+                radius: 18,
+                backgroundColor: Theme.of(context).colorScheme.primary,
+                child: Text(
+                  authState.user!.name[0].toUpperCase(),
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            ),
           IconButton(
             icon: const Icon(Icons.logout),
             onPressed: () async {
@@ -39,6 +64,7 @@ class HomeView extends ConsumerWidget {
           ),
         ],
       ),
+      drawer: const AppDrawer(),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -66,6 +92,28 @@ class HomeView extends ConsumerWidget {
           ],
         ),
       ),
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () {
+          // TODO: Navegar para perfil
+        },
+        icon: const Icon(Icons.person),
+        label: const Text('Perfil'),
+      ),
     );
+  }
+
+  String _getTitleForDrawerItem(DrawerItem? item) {
+    switch (item) {
+      case DrawerItem.notifications:
+        return 'Notificações';
+      case DrawerItem.favorites:
+        return 'Favoritos';
+      case DrawerItem.team:
+        return 'Equipe';
+      case DrawerItem.contact:
+        return 'Contato';
+      default:
+        return 'BeeSense';
+    }
   }
 }
