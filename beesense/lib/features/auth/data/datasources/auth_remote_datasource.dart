@@ -34,14 +34,13 @@ class AuthRemoteDataSource implements IAuthRemoteDataSource {
     try {
       final response = await _dio.post(
         '/auth/login',
-        data: {
-          'email': email,
-          'password': password,
-        },
+        data: {'email': email, 'password': password},
       );
 
       if (response.statusCode == 200) {
-        final authResponse = AuthResponseModel.fromJson(response.data as Map<String, dynamic>);
+        final authResponse = AuthResponseModel.fromJson(
+          response.data as Map<String, dynamic>,
+        );
         return Right(authResponse);
       } else {
         return Left(
@@ -69,15 +68,13 @@ class AuthRemoteDataSource implements IAuthRemoteDataSource {
     try {
       final response = await _dio.post(
         '/auth/register',
-        data: {
-          'email': email,
-          'password': password,
-          'name': name,
-        },
+        data: {'email': email, 'password': password, 'name': name},
       );
 
       if (response.statusCode == 200 || response.statusCode == 201) {
-        final authResponse = AuthResponseModel.fromJson(response.data as Map<String, dynamic>);
+        final authResponse = AuthResponseModel.fromJson(
+          response.data as Map<String, dynamic>,
+        );
         return Right(authResponse);
       } else {
         return Left(

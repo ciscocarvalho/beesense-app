@@ -25,10 +25,7 @@ Future<AuthInterceptor> authInterceptor(AuthInterceptorRef ref) async {
 @riverpod
 Future<DioClient> dioClient(DioClientRef ref) async {
   final authInterceptor = await ref.watch(authInterceptorProvider.future);
-  return DioClient(
-    logger: appLogger,
-    authInterceptor: authInterceptor,
-  );
+  return DioClient(logger: appLogger, authInterceptor: authInterceptor);
 }
 
 /// Provider do Dio

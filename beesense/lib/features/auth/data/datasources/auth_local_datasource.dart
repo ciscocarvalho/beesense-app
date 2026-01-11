@@ -19,10 +19,7 @@ abstract class IAuthLocalDataSource {
 
 /// Implementação do DataSource local de autenticação
 class AuthLocalDataSource implements IAuthLocalDataSource {
-  AuthLocalDataSource(
-    this._secureStorage,
-    this._sharedPreferences,
-  );
+  AuthLocalDataSource(this._secureStorage, this._sharedPreferences);
 
   final FlutterSecureStorage _secureStorage;
   final SharedPreferences _sharedPreferences;
@@ -31,10 +28,7 @@ class AuthLocalDataSource implements IAuthLocalDataSource {
   Future<Result<void>> saveUser(UserModel user) async {
     try {
       final userJson = jsonEncode(user.toJson());
-      await _sharedPreferences.setString(
-        AppConstants.userKey,
-        userJson,
-      );
+      await _sharedPreferences.setString(AppConstants.userKey, userJson);
       return const Right(null);
     } catch (e) {
       return Left(

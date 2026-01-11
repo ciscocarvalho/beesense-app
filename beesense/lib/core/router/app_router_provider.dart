@@ -1,16 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import '../../features/auth/presentation/viewmodels/auth_viewmodel.dart';
-import '../../features/auth/presentation/views/login_view.dart';
 import '../../features/home/presentation/views/home_view.dart';
+import '../../features/home/presentation/views/article_detail_view.dart';
+import '../../features/baits/presentation/views/baits_list_view.dart';
+import '../../features/baits/presentation/views/bait_detail_view.dart';
 import '../constants/app_constants.dart';
 import 'splash_view.dart';
 
-/// Provider do GoRouter com redirects baseados em autenticação
+/// Provider do GoRouter
 final appRouterProvider = Provider<GoRouter>((ref) {
-  final authState = ref.watch(authViewModelProvider);
-  
   final router = GoRouter(
     initialLocation: AppConstants.splashRoute,
     routes: [
@@ -20,71 +19,53 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => const SplashView(),
       ),
       GoRoute(
-        path: AppConstants.loginRoute,
-        name: 'login',
-        builder: (context, state) => const LoginView(),
-      ),
-      GoRoute(
         path: AppConstants.homeRoute,
         name: 'home',
         builder: (context, state) => const HomeView(),
       ),
+      GoRoute(
+        path: '/article/:id',
+        name: 'article-detail',
+        builder: (context, state) {
+          final articleId = state.pathParameters['id']!;
+          return ArticleDetailView(articleId: articleId);
+        },
+      ),
+      GoRoute(
+        path: '/baits',
+        name: 'baits',
+        builder: (context, state) => const BaitsListView(),
+      ),
+      GoRoute(
+        path: '/bait/:id',
+        name: 'bait-detail',
+        builder: (context, state) {
+          final baitId = state.pathParameters['id']!;
+          return BaitDetailView(baitId: baitId);
+        },
+      ),
+      GoRoute(
+        path: '/profile',
+        name: 'profile',
+        builder: (context, state) => Scaffold(
+          appBar: AppBar(title: const Text('Perfil')),
+          body: const Center(child: Text('Tela de Perfil')),
+        ),
+      ),
     ],
     redirect: (context, state) {
       final location = state.matchedLocation;
-      final isAuthenticated = authState.isAuthenticated;
-      final isLoading = authState.isLoading;
 
-      // Se está carregando na splash, aguarda
-      if (isLoading && location == AppConstants.splashRoute) {
+      // Se está na splash, aguarda um pouco e redireciona para home
+      if (location == AppConstants.splashRoute) {
+        // O SplashView vai fazer o redirecionamento após o delay
         return null;
-      }
-
-      // Se não está autenticado e não está na tela de login/splash
-      if (!isAuthenticated &&
-          location != AppConstants.loginRoute &&
-          location != AppConstants.splashRoute) {
-        return AppConstants.loginRoute;
-      }
-
-      // Se está autenticado e está na tela de login
-      if (isAuthenticated && location == AppConstants.loginRoute) {
-        return AppConstants.homeRoute;
-      }
-
-      // Se está autenticado e está na splash, vai para home
-      if (isAuthenticated && location == AppConstants.splashRoute && !isLoading) {
-        return AppConstants.homeRoute;
-      }
-
-      // Se não está autenticado e está na splash (após carregar), vai para login
-      if (!isAuthenticated && location == AppConstants.splashRoute && !isLoading) {
-        return AppConstants.loginRoute;
       }
 
       return null;
     },
-    errorBuilder: (context, state) => Scaffold(
-      body: Center(
-        child: Text('Error: ${state.error}'),
-      ),
-    ),
-  );
-
-  // Observa mudanças no estado de autenticação para forçar rebuild do router
-  ref.listen<AuthState>(
-    authViewModelProvider,
-    (previous, next) {
-      if (previous?.isAuthenticated != next.isAuthenticated) {
-        // Força avaliação dos redirects através de navegação condicional
-        final currentLocation = router.routerDelegate.currentConfiguration.uri.path;
-        if (next.isAuthenticated && currentLocation == AppConstants.loginRoute) {
-          router.go(AppConstants.homeRoute);
-        } else if (!next.isAuthenticated && currentLocation != AppConstants.loginRoute && currentLocation != AppConstants.splashRoute) {
-          router.go(AppConstants.loginRoute);
-        }
-      }
-    },
+    errorBuilder: (context, state) =>
+        Scaffold(body: Center(child: Text('Error: ${state.error}'))),
   );
 
   return router;

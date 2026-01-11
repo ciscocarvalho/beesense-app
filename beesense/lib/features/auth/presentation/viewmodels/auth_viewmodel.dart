@@ -20,11 +20,11 @@ class AuthState with _$AuthState {
   }) = _AuthState;
 
   factory AuthState.initial() => const AuthState(
-        isLoading: false,
-        user: null,
-        error: null,
-        isAuthenticated: false,
-      );
+    isLoading: false,
+    user: null,
+    error: null,
+    isAuthenticated: false,
+  );
 }
 
 /// ViewModel de autenticação usando Riverpod StateNotifier
@@ -39,26 +39,28 @@ class AuthViewModel extends _$AuthViewModel {
   /// Verifica o status de autenticação ao inicializar
   Future<void> _checkAuthStatus() async {
     state = state.copyWith(isLoading: true);
-    
+
     final repository = await ref.read(authRepositoryProvider.future);
     final isAuthResult = await repository.isAuthenticated();
     final userResult = await repository.getCurrentUser();
-    
+
     final isAuthenticated = isAuthResult.valueOrNull ?? false;
     final user = userResult.valueOrNull;
-    
+
     // Se autenticado, atualiza o token no DioClient
     if (isAuthenticated && user != null) {
-      final localDataSource = await ref.read(authLocalDataSourceProvider.future);
+      final localDataSource = await ref.read(
+        authLocalDataSourceProvider.future,
+      );
       final tokenResult = await localDataSource.getToken();
       final token = tokenResult.valueOrNull;
-      
+
       if (token != null) {
         final dioClient = await ref.read(dioClientProvider.future);
         dioClient.updateAuthToken(token);
       }
     }
-    
+
     state = state.copyWith(
       isLoading: false,
       isAuthenticated: isAuthenticated,
@@ -74,10 +76,7 @@ class AuthViewModel extends _$AuthViewModel {
     state = state.copyWith(isLoading: true, error: null);
 
     final repository = await ref.read(authRepositoryProvider.future);
-    final result = await repository.login(
-      email: email,
-      password: password,
-    );
+    final result = await repository.login(email: email, password: password);
 
     return result.fold(
       (failure) {
@@ -90,15 +89,17 @@ class AuthViewModel extends _$AuthViewModel {
       },
       (user) async {
         // Atualiza o token no DioClient após login bem-sucedido
-        final localDataSource = await ref.read(authLocalDataSourceProvider.future);
+        final localDataSource = await ref.read(
+          authLocalDataSourceProvider.future,
+        );
         final tokenResult = await localDataSource.getToken();
         final token = tokenResult.valueOrNull;
-        
+
         if (token != null) {
           final dioClient = await ref.read(dioClientProvider.future);
           dioClient.updateAuthToken(token);
         }
-        
+
         state = state.copyWith(
           isLoading: false,
           user: user,
@@ -119,17 +120,14 @@ class AuthViewModel extends _$AuthViewModel {
 
     return result.fold(
       (failure) {
-        state = state.copyWith(
-          isLoading: false,
-          error: failure,
-        );
+        state = state.copyWith(isLoading: false, error: failure);
         return Left(failure);
       },
       (_) async {
         // Limpa o token do DioClient após logout
         final dioClient = await ref.read(dioClientProvider.future);
         dioClient.clearAuthToken();
-        
+
         state = AuthState.initial();
         return const Right(null);
       },
@@ -162,15 +160,17 @@ class AuthViewModel extends _$AuthViewModel {
       },
       (user) async {
         // Atualiza o token no DioClient após registro bem-sucedido
-        final localDataSource = await ref.read(authLocalDataSourceProvider.future);
+        final localDataSource = await ref.read(
+          authLocalDataSourceProvider.future,
+        );
         final tokenResult = await localDataSource.getToken();
         final token = tokenResult.valueOrNull;
-        
+
         if (token != null) {
           final dioClient = await ref.read(dioClientProvider.future);
           dioClient.updateAuthToken(token);
         }
-        
+
         state = state.copyWith(
           isLoading: false,
           user: user,

@@ -26,9 +26,7 @@ class AuthRepositoryImpl implements IAuthRepository {
     required String password,
   }) async {
     if (!await _networkInfo.isConnected) {
-      return const Left(
-        Failure.network(message: 'No internet connection'),
-      );
+      return const Left(Failure.network(message: 'No internet connection'));
     }
 
     final result = await _remoteDataSource.login(
@@ -36,38 +34,42 @@ class AuthRepositoryImpl implements IAuthRepository {
       password: password,
     );
 
-    return result.fold(
-      (failure) => Left(failure),
-      (authResponse) async {
-        // Salvar token e usuário localmente
-        final tokenResult = await _localDataSource.saveToken(authResponse.token);
-        if (tokenResult.isFailure) {
-          return Left(tokenResult.fold((l) => l, (r) => const Failure.unknown(message: 'Failed to save token')));
-        }
-        
-        final userResult = await _localDataSource.saveUser(authResponse.user);
-        if (userResult.isFailure) {
-          return Left(userResult.fold((l) => l, (r) => const Failure.unknown(message: 'Failed to save user')));
-        }
-        
-        return Right(authResponse.user.toEntity());
-      },
-    );
+    return result.fold((failure) => Left(failure), (authResponse) async {
+      // Salvar token e usuário localmente
+      final tokenResult = await _localDataSource.saveToken(authResponse.token);
+      if (tokenResult.isFailure) {
+        return Left(
+          tokenResult.fold(
+            (l) => l,
+            (r) => const Failure.unknown(message: 'Failed to save token'),
+          ),
+        );
+      }
+
+      final userResult = await _localDataSource.saveUser(authResponse.user);
+      if (userResult.isFailure) {
+        return Left(
+          userResult.fold(
+            (l) => l,
+            (r) => const Failure.unknown(message: 'Failed to save user'),
+          ),
+        );
+      }
+
+      return Right(authResponse.user.toEntity());
+    });
   }
 
   @override
   Future<Result<void>> logout() async {
     final result = await _remoteDataSource.logout();
-    
-    return result.fold(
-      (failure) => Left(failure),
-      (_) async {
-        // Limpar dados locais
-        await _localDataSource.deleteUser();
-        await _localDataSource.deleteToken();
-        return const Right(null);
-      },
-    );
+
+    return result.fold((failure) => Left(failure), (_) async {
+      // Limpar dados locais
+      await _localDataSource.deleteUser();
+      await _localDataSource.deleteToken();
+      return const Right(null);
+    });
   }
 
   @override
@@ -95,9 +97,7 @@ class AuthRepositoryImpl implements IAuthRepository {
     required String name,
   }) async {
     if (!await _networkInfo.isConnected) {
-      return const Left(
-        Failure.network(message: 'No internet connection'),
-      );
+      return const Left(Failure.network(message: 'No internet connection'));
     }
 
     final result = await _remoteDataSource.register(
@@ -106,22 +106,29 @@ class AuthRepositoryImpl implements IAuthRepository {
       name: name,
     );
 
-    return result.fold(
-      (failure) => Left(failure),
-      (authResponse) async {
-        // Salvar token e usuário localmente
-        final tokenResult = await _localDataSource.saveToken(authResponse.token);
-        if (tokenResult.isFailure) {
-          return Left(tokenResult.fold((l) => l, (r) => const Failure.unknown(message: 'Failed to save token')));
-        }
-        
-        final userResult = await _localDataSource.saveUser(authResponse.user);
-        if (userResult.isFailure) {
-          return Left(userResult.fold((l) => l, (r) => const Failure.unknown(message: 'Failed to save user')));
-        }
-        
-        return Right(authResponse.user.toEntity());
-      },
-    );
+    return result.fold((failure) => Left(failure), (authResponse) async {
+      // Salvar token e usuário localmente
+      final tokenResult = await _localDataSource.saveToken(authResponse.token);
+      if (tokenResult.isFailure) {
+        return Left(
+          tokenResult.fold(
+            (l) => l,
+            (r) => const Failure.unknown(message: 'Failed to save token'),
+          ),
+        );
+      }
+
+      final userResult = await _localDataSource.saveUser(authResponse.user);
+      if (userResult.isFailure) {
+        return Left(
+          userResult.fold(
+            (l) => l,
+            (r) => const Failure.unknown(message: 'Failed to save user'),
+          ),
+        );
+      }
+
+      return Right(authResponse.user.toEntity());
+    });
   }
 }

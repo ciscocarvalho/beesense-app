@@ -30,10 +30,7 @@ class AuthInterceptor extends Interceptor {
   }
 
   @override
-  void onError(
-    DioException err,
-    ErrorInterceptorHandler handler,
-  ) async {
+  void onError(DioException err, ErrorInterceptorHandler handler) async {
     // Se recebeu 401, tenta limpar o token e redirecionar para login
     if (err.response?.statusCode == 401) {
       _cachedToken = null;
@@ -56,10 +53,7 @@ class AuthInterceptor extends Interceptor {
   /// Busca token do storage local
   Future<String?> _getTokenFromStorage() async {
     final result = await _localDataSource.getToken();
-    return result.fold(
-      (failure) => null,
-      (token) => token,
-    );
+    return result.fold((failure) => null, (token) => token);
   }
 
   /// Atualiza o token em cache (usado após login)

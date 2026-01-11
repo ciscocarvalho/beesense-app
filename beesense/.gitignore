@@ -54,3 +54,6 @@ app.*.map.json
 *.freezed.dart
 *.g.dart
 *.gen.dart
+
+# FVM Version Cache
+.fvm/

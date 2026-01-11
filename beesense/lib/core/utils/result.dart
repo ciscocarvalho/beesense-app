@@ -16,16 +16,10 @@ extension ResultExtension<T> on Result<T> {
   bool get isFailure => isLeft();
 
   /// Executa uma função se for sucesso
-  Result<U> map<U>(U Function(T) f) => fold(
-        (l) => Left(l),
-        (r) => Right(f(r)),
-      );
+  Result<U> map<U>(U Function(T) f) => fold((l) => Left(l), (r) => Right(f(r)));
 
   /// Executa uma função assíncrona se for sucesso
   Future<Result<U>> mapAsync<U>(Future<U> Function(T) f) async {
-    return fold(
-      (l) => Left(l),
-      (r) async => Right(await f(r)),
-    );
+    return fold((l) => Left(l), (r) async => Right(await f(r)));
   }
 }

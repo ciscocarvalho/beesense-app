@@ -1,29 +1,24 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
-
-part 'drawer_providers.g.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Enum para os itens do drawer
-enum DrawerItem {
-  notifications,
-  favorites,
-  team,
-  contact,
-}
+enum DrawerItem { notifications, favorites, team, contact }
 
 /// Provider para o item selecionado no drawer
-@riverpod
-class SelectedDrawerItem extends _$SelectedDrawerItem {
+class SelectedDrawerItemNotifier extends Notifier<DrawerItem> {
   @override
-  DrawerItem? build() => DrawerItem.notifications; // Padrão: Notificações
+  DrawerItem build() => DrawerItem.notifications; // Padrão: Notificações
 
   void selectItem(DrawerItem item) {
     state = item;
   }
 }
 
+final selectedDrawerItemProvider = NotifierProvider<SelectedDrawerItemNotifier, DrawerItem>(
+  () => SelectedDrawerItemNotifier(),
+);
+
 /// Provider para o estado do dark mode
-@riverpod
-class DarkMode extends _$DarkMode {
+class DarkModeNotifier extends Notifier<bool> {
   @override
   bool build() => false; // Padrão: modo claro
 
@@ -35,3 +30,7 @@ class DarkMode extends _$DarkMode {
     state = isDark;
   }
 }
+
+final darkModeProvider = NotifierProvider<DarkModeNotifier, bool>(
+  () => DarkModeNotifier(),
+);

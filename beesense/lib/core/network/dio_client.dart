@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:logger/logger.dart';
+
 import '../constants/app_constants.dart';
 import 'interceptors/auth_interceptor.dart';
 
@@ -9,7 +10,7 @@ class DioClient {
     required this.logger,
     AuthInterceptor? authInterceptor,
     String? baseUrl,
-  }) : _dio = Dio(
+  })  : _dio = Dio(
           BaseOptions(
             baseUrl: baseUrl ?? AppConstants.baseUrl,
             connectTimeout: AppConstants.connectTimeout,
@@ -33,16 +34,14 @@ class DioClient {
   void _setupInterceptors() {
     // Interceptor de autenticação (deve ser o primeiro)
     if (_authInterceptor != null) {
-      _dio.interceptors.add(_authInterceptor!);
+      _dio.interceptors.add(_authInterceptor ?? InterceptorsWrapper());
     }
 
     // Interceptor de logs (deve ser o último para capturar tudo)
     _dio.interceptors.add(
       InterceptorsWrapper(
         onRequest: (options, handler) {
-          logger.d(
-            'REQUEST[${options.method}] => PATH: ${options.path}',
-          );
+          logger.d('REQUEST[${options.method}] => PATH: ${options.path}');
           logger.d('Headers: ${options.headers}');
           logger.d('Data: ${options.data}');
           logger.d('QueryParameters: ${options.queryParameters}');

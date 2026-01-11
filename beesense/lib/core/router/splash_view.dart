@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../features/auth/presentation/viewmodels/auth_viewmodel.dart';
+import 'package:go_router/go_router.dart';
 
-/// View de Splash que verifica autenticação
+import '../../core/theme/app_theme.dart';
+import '../constants/app_constants.dart';
+
+/// View de Splash
 class SplashView extends ConsumerStatefulWidget {
   const SplashView({super.key});
 
@@ -14,53 +17,44 @@ class _SplashViewState extends ConsumerState<SplashView> {
   @override
   void initState() {
     super.initState();
-    _checkAuthAndNavigate();
+    _navigateToHome();
   }
 
-  Future<void> _checkAuthAndNavigate() async {
+  Future<void> _navigateToHome() async {
     // Aguarda um pequeno delay para exibir a splash
-    await Future.delayed(const Duration(seconds: 1));
+    await Future.delayed(const Duration(seconds: 2));
 
     if (!mounted) return;
 
-    final authState = ref.read(authViewModelProvider);
-
-    if (authState.isAuthenticated) {
-      // Já está autenticado, o router vai redirecionar para home
-      return;
-    }
-
-    // Não está autenticado, o router vai redirecionar para login
+    // Redireciona para home
+    context.go(AppConstants.homeRoute);
   }
 
   @override
   Widget build(BuildContext context) {
-    final authState = ref.watch(authViewModelProvider);
-
     return Scaffold(
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Icon(
-              Icons.home_outlined,
+            Icon(
+              Icons.eco,
               size: 80,
-              color: Colors.deepPurple,
+              color: AppColors.primaryGreen,
             ),
             const SizedBox(height: 24),
-            const Text(
+            Text(
               'BeeSense',
               style: TextStyle(
                 fontSize: 32,
                 fontWeight: FontWeight.bold,
-                color: Colors.deepPurple,
+                color: AppColors.primaryGreen,
               ),
             ),
             const SizedBox(height: 48),
-            if (authState.isLoading)
-              const CircularProgressIndicator()
-            else
-              const SizedBox.shrink(),
+            const CircularProgressIndicator(
+              valueColor: AlwaysStoppedAnimation<Color>(AppColors.primaryGreen),
+            ),
           ],
         ),
       ),

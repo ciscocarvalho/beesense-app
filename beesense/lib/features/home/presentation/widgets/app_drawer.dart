@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../../core/theme/app_theme.dart';
 import '../providers/drawer_providers.dart';
 
 /// Drawer customizado da aplicação
@@ -23,28 +24,29 @@ class AppDrawer extends ConsumerWidget {
                 child: Text(
                   'Menu',
                   style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 20,
-                      ),
+                    fontWeight: FontWeight.bold,
+                    fontSize: 20,
+                  ),
                 ),
               ),
             ),
             const Divider(height: 1),
-            
+
             // Itens de navegação
             Expanded(
               child: ListView(
                 padding: EdgeInsets.zero,
                 children: [
                   _DrawerTile(
-                    icon: Icons.article_outlined, // Ícone similar ao do design (documento/artigo)
+                    icon: Icons
+                        .article_outlined, // Ícone similar ao do design (documento/artigo)
                     title: 'Notificações',
                     isSelected: selectedItem == DrawerItem.notifications,
                     badge: '24',
                     onTap: () {
-                      ref.read(selectedDrawerItemProvider.notifier).selectItem(
-                            DrawerItem.notifications,
-                          );
+                      ref
+                          .read(selectedDrawerItemProvider.notifier)
+                          .selectItem(DrawerItem.notifications);
                       Navigator.pop(context);
                       // TODO: Navegar para tela de notificações
                     },
@@ -54,9 +56,9 @@ class AppDrawer extends ConsumerWidget {
                     title: 'Favoritos',
                     isSelected: selectedItem == DrawerItem.favorites,
                     onTap: () {
-                      ref.read(selectedDrawerItemProvider.notifier).selectItem(
-                            DrawerItem.favorites,
-                          );
+                      ref
+                          .read(selectedDrawerItemProvider.notifier)
+                          .selectItem(DrawerItem.favorites);
                       Navigator.pop(context);
                       // TODO: Navegar para tela de favoritos
                     },
@@ -66,21 +68,22 @@ class AppDrawer extends ConsumerWidget {
                     title: 'Equipe',
                     isSelected: selectedItem == DrawerItem.team,
                     onTap: () {
-                      ref.read(selectedDrawerItemProvider.notifier).selectItem(
-                            DrawerItem.team,
-                          );
+                      ref
+                          .read(selectedDrawerItemProvider.notifier)
+                          .selectItem(DrawerItem.team);
                       Navigator.pop(context);
                       // TODO: Navegar para tela de equipe
                     },
                   ),
                   _DrawerTile(
-                    icon: Icons.mail_outline, // Ícone de envelope/pessoa como no design
+                    icon: Icons
+                        .mail_outline, // Ícone de envelope/pessoa como no design
                     title: 'Contato',
                     isSelected: selectedItem == DrawerItem.contact,
                     onTap: () {
-                      ref.read(selectedDrawerItemProvider.notifier).selectItem(
-                            DrawerItem.contact,
-                          );
+                      ref
+                          .read(selectedDrawerItemProvider.notifier)
+                          .selectItem(DrawerItem.contact);
                       Navigator.pop(context);
                       // TODO: Navegar para tela de contato
                     },
@@ -88,12 +91,15 @@ class AppDrawer extends ConsumerWidget {
                 ],
               ),
             ),
-            
+
             const Divider(height: 1),
-            
+
             // Switch de Modo Escuro
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+              padding: const EdgeInsets.symmetric(
+                horizontal: 16.0,
+                vertical: 8.0,
+              ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -136,9 +142,9 @@ class _DrawerTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Cor verde pastel para item selecionado
-    const selectedColor = Color(0xFFB2DFDB); // Verde pastel como no design
-    const textColorSelected = Color(0xFF004D40); // Texto escuro para contraste
-    
+    const selectedColor = AppColors.selectedGreen; // Verde pastel como no design
+    const textColorSelected = AppColors.selectedTextGreen; // Texto escuro para contraste
+
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
@@ -173,9 +179,7 @@ class _DrawerTile extends StatelessWidget {
                 child: Text(
                   badge!,
                   style: TextStyle(
-                    color: isSelected
-                        ? textColorSelected
-                        : Colors.white,
+                    color: isSelected ? textColorSelected : Colors.white,
                     fontSize: 12,
                     fontWeight: FontWeight.bold,
                   ),
@@ -184,9 +188,7 @@ class _DrawerTile extends StatelessWidget {
             : null,
         selected: isSelected,
         onTap: onTap,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(8),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       ),
     );
