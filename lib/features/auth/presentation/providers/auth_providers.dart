@@ -1,6 +1,7 @@
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:riverpod/riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -17,57 +18,53 @@ part 'auth_providers.g.dart';
 
 /// Provider do AuthInterceptor
 @riverpod
-Future<AuthInterceptor> authInterceptor(AuthInterceptorRef ref) async {
+Future<AuthInterceptor> authInterceptor(Ref ref) async {
   final localDataSource = await ref.watch(authLocalDataSourceProvider.future);
   return AuthInterceptor(localDataSource);
 }
 
 /// Provider do DioClient
 @riverpod
-Future<DioClient> dioClient(DioClientRef ref) async {
+Future<DioClient> dioClient(Ref ref) async {
   final authInterceptor = await ref.watch(authInterceptorProvider.future);
   return DioClient(logger: appLogger, authInterceptor: authInterceptor);
 }
 
 /// Provider do Dio
 @riverpod
-Future<Dio> dio(DioRef ref) async {
+Future<Dio> dio(Ref ref) async {
   final dioClient = await ref.watch(dioClientProvider.future);
   return dioClient.dio;
 }
 
 /// Provider do FlutterSecureStorage
 @riverpod
-FlutterSecureStorage secureStorage(SecureStorageRef ref) {
+FlutterSecureStorage secureStorage(Ref ref) {
   return const FlutterSecureStorage();
 }
 
 /// Provider do SharedPreferences
 @riverpod
-Future<SharedPreferences> sharedPreferences(SharedPreferencesRef ref) async {
+Future<SharedPreferences> sharedPreferences(Ref ref) async {
   return SharedPreferences.getInstance();
 }
 
 /// Provider do NetworkInfo
 @riverpod
-INetworkInfo networkInfo(NetworkInfoRef ref) {
+INetworkInfo networkInfo(Ref ref) {
   return NetworkInfo(Connectivity());
 }
 
 /// Provider do AuthRemoteDataSource
 @riverpod
-Future<IAuthRemoteDataSource> authRemoteDataSource(
-  AuthRemoteDataSourceRef ref,
-) async {
+Future<IAuthRemoteDataSource> authRemoteDataSource(Ref ref) async {
   final dio = await ref.watch(dioProvider.future);
   return AuthRemoteDataSource(dio);
 }
 
 /// Provider do AuthLocalDataSource
 @riverpod
-Future<IAuthLocalDataSource> authLocalDataSource(
-  AuthLocalDataSourceRef ref,
-) async {
+Future<IAuthLocalDataSource> authLocalDataSource(Ref ref) async {
   return AuthLocalDataSource(
     ref.watch(secureStorageProvider),
     await ref.watch(sharedPreferencesProvider.future),
@@ -76,7 +73,7 @@ Future<IAuthLocalDataSource> authLocalDataSource(
 
 /// Provider do AuthRepository
 @riverpod
-Future<IAuthRepository> authRepository(AuthRepositoryRef ref) async {
+Future<IAuthRepository> authRepository(Ref ref) async {
   return AuthRepositoryImpl(
     await ref.watch(authRemoteDataSourceProvider.future),
     await ref.watch(authLocalDataSourceProvider.future),
