@@ -27,7 +27,7 @@ class _SplashViewState extends ConsumerState<SplashView> {
     if (!mounted) return;
 
     // Redireciona para home
-    context.go(AppConstants.homeRoute);
+    context.go(AppConstants.baitsRoute);
   }
 
   @override

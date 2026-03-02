@@ -113,9 +113,6 @@ class _BaitsListViewState extends ConsumerState<BaitsListView> {
         currentItem: BottomNavItem.baits,
         onTap: (item) {
           switch (item) {
-            case BottomNavItem.home:
-              context.go('/home');
-              break;
             case BottomNavItem.baits:
               // Já está na tela de iscas
               break;

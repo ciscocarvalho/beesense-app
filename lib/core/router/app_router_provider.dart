@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import '../../features/home/presentation/views/home_view.dart';
-import '../../features/home/presentation/views/article_detail_view.dart';
 import '../../features/baits/presentation/views/baits_list_view.dart';
 import '../../features/baits/presentation/views/bait_detail_view.dart';
 import '../constants/app_constants.dart';
@@ -19,25 +17,12 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => const SplashView(),
       ),
       GoRoute(
-        path: AppConstants.homeRoute,
-        name: 'home',
-        builder: (context, state) => const HomeView(),
-      ),
-      GoRoute(
-        path: '/article/:id',
-        name: 'article-detail',
-        builder: (context, state) {
-          final articleId = state.pathParameters['id']!;
-          return ArticleDetailView(articleId: articleId);
-        },
-      ),
-      GoRoute(
-        path: '/baits',
+        path: AppConstants.baitsRoute,
         name: 'baits',
         builder: (context, state) => const BaitsListView(),
       ),
       GoRoute(
-        path: '/bait/:id',
+        path: "${AppConstants.baitDetailRoute}/:id",
         name: 'bait-detail',
         builder: (context, state) {
           final baitId = state.pathParameters['id']!;
@@ -45,7 +30,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         },
       ),
       GoRoute(
-        path: '/profile',
+        path: AppConstants.profileRoute,
         name: 'profile',
         builder: (context, state) => Scaffold(
           appBar: AppBar(title: const Text('Perfil')),

@@ -19,5 +19,7 @@ class AppConstants {
   // Routes
   static const String splashRoute = '/';
   static const String loginRoute = '/login';
-  static const String homeRoute = '/home';
+  static const String baitsRoute = '/baits';
+  static const String baitDetailRoute = '/bait';
+  static const String profileRoute = '/profile';
 }

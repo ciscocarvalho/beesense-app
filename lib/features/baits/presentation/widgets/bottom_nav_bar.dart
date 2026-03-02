@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../../core/theme/app_theme.dart';
 
-enum BottomNavItem { home, baits, profile }
+enum BottomNavItem { baits, profile }
 
 class CustomBottomNavBar extends StatelessWidget {
   final BottomNavItem currentItem;
@@ -19,10 +19,6 @@ class CustomBottomNavBar extends StatelessWidget {
       currentIndex: currentItem.index,
       onTap: (index) => onTap(BottomNavItem.values[index]),
       items: const [
-        BottomNavigationBarItem(
-          icon: Icon(Icons.home),
-          label: 'Início',
-        ),
         BottomNavigationBarItem(
           icon: Icon(Icons.sensors),
           label: 'Isca',
