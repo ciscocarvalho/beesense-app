@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
+import '../../features/auth/presentation/viewmodels/auth_viewmodel.dart';
 import '../constants/app_constants.dart';
 
 /// View de Splash
@@ -26,8 +27,15 @@ class _SplashViewState extends ConsumerState<SplashView> {
 
     if (!mounted) return;
 
-    // Redireciona para home
-    context.go(AppConstants.baitsRoute);
+    final authState = ref.watch(authViewModelProvider);
+
+    // BUG: isso na verdade parece que não funciona, `isAuthenticated` é sempre
+    // false.
+    if (authState.isAuthenticated) {
+      context.go(AppConstants.baitsRoute);
+    } else {
+      context.go(AppConstants.loginRoute);
+    }
   }
 
   @override

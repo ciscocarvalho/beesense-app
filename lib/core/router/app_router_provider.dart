@@ -1,3 +1,4 @@
+import 'package:beesense/features/auth/presentation/views/login_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -15,6 +16,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: AppConstants.splashRoute,
         name: 'splash',
         builder: (context, state) => const SplashView(),
+      ),
+      GoRoute(
+        path: AppConstants.loginRoute,
+        name: 'login',
+        builder: (context, state) => const LoginView(),
       ),
       GoRoute(
         path: AppConstants.baitsRoute,

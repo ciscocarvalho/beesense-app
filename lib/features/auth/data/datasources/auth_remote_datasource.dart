@@ -33,7 +33,7 @@ class AuthRemoteDataSource implements IAuthRemoteDataSource {
   }) async {
     try {
       final response = await _dio.post(
-        '/auth/login',
+        '/auth',
         data: {'email': email, 'password': password},
       );
 

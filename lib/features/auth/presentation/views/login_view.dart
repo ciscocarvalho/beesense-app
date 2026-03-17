@@ -44,7 +44,7 @@ class _LoginViewState extends ConsumerState<LoginView> {
         );
       },
       (_) {
-        context.go(AppConstants.homeRoute);
+        context.go(AppConstants.baitsRoute);
       },
     );
   }
@@ -72,13 +72,13 @@ class _LoginViewState extends ConsumerState<LoginView> {
                   ),
                   const SizedBox(height: 32),
                   const Text(
-                    'Welcome Back',
+                    'Bem vindo ao BeeSense!',
                     style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Sign in to continue',
+                    'Faça login para continuar',
                     style: TextStyle(fontSize: 16, color: Colors.grey[600]),
                     textAlign: TextAlign.center,
                   ),
@@ -86,15 +86,15 @@ class _LoginViewState extends ConsumerState<LoginView> {
                   AuthTextField(
                     controller: _emailController,
                     label: 'Email',
-                    hint: 'Enter your email',
+                    hint: 'Digite seu email',
                     keyboardType: TextInputType.emailAddress,
                     prefixIcon: Icons.email_outlined,
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return 'Please enter your email';
+                        return 'Por favor, digite seu email';
                       }
                       if (!value.contains('@')) {
-                        return 'Please enter a valid email';
+                        return 'Por favor, digite um email válido';
                       }
                       return null;
                     },
@@ -102,8 +102,8 @@ class _LoginViewState extends ConsumerState<LoginView> {
                   const SizedBox(height: 16),
                   AuthTextField(
                     controller: _passwordController,
-                    label: 'Password',
-                    hint: 'Enter your password',
+                    label: 'Senha',
+                    hint: 'Digite sua senha',
                     obscureText: _obscurePassword,
                     prefixIcon: Icons.lock_outlined,
                     suffixIcon: IconButton(
@@ -120,10 +120,10 @@ class _LoginViewState extends ConsumerState<LoginView> {
                     ),
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return 'Please enter your password';
+                        return 'Por favor, digite sua senha';
                       }
                       if (value.length < 6) {
-                        return 'Password must be at least 6 characters';
+                        return 'A senha deve ter no mínimo 6 caracteres';
                       }
                       return null;
                     },
@@ -142,14 +142,14 @@ class _LoginViewState extends ConsumerState<LoginView> {
                               ),
                             ),
                           )
-                        : const Text('Login'),
+                        : const Text('Entrar'),
                   ),
                   const SizedBox(height: 16),
                   TextButton(
                     onPressed: () {
                       // TODO: Navegar para tela de registro
                     },
-                    child: const Text('Don\'t have an account? Sign up'),
+                    child: const Text('Não tem uma conta? Cadastre-se'),
                   ),
                 ],
               ),
